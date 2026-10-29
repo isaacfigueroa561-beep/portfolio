@@ -291,6 +291,39 @@ button { font: inherit; }
 .service-row h3 { margin: 0; font: 600 clamp(1.4rem, 2.8vw, 2.1rem)/1.1 var(--font-display); letter-spacing: -.035em; }
 .service-row p { max-width: 440px; margin: 0; color: var(--body); line-height: 1.75; }
 
+/* ---------- Pricing ---------- */
+.pricing { padding-block: var(--space-section); background: var(--paper); }
+.price-label { margin: clamp(3rem, 6vw, 4.5rem) 0 1rem; color: var(--orange-ink); font: 600 .72rem/1 var(--font-sans); letter-spacing: .22em; text-transform: uppercase; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.plan { display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: 1.5rem; background: var(--cream); }
+.plan h4 { margin: 0; color: var(--orange-ink); font: 600 .78rem/1 var(--font-sans); letter-spacing: .2em; text-transform: uppercase; }
+.plan-price { margin: 1.25rem 0 1.5rem; font: 700 clamp(2.2rem, 4vw, 3.2rem)/1 var(--font-display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.plan-price small { margin-left: .3rem; color: var(--muted); font: 500 .72rem/1 var(--font-sans); letter-spacing: .12em; text-transform: uppercase; }
+.plan-price small:first-child:not(:last-child) { margin: 0 .35rem 0 0; }
+.plan ul { margin: 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); list-style: none; }
+.plan li { position: relative; padding-left: 1.25rem; color: var(--body); line-height: 1.6; }
+.plan li + li { margin-top: .6rem; }
+.plan li::before { position: absolute; left: 0; top: .7em; width: 7px; height: 1px; background: var(--orange-ink); content: ''; }
+.plan--feature { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.plan--feature h4 { color: var(--orange); }
+.plan--feature .plan-price small { color: var(--on-dark); }
+.plan--feature ul { border-color: var(--line-light); }
+.plan--feature li { color: var(--on-dark); }
+.plan--feature li::before { background: var(--orange); }
+.trial { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; margin-top: clamp(2.5rem, 5vw, 3.5rem); padding: clamp(1.5rem, 3.5vw, 2.5rem); border-radius: 1.5rem; border: 1px solid rgba(184, 54, 0, .35); background: rgba(255, 77, 0, .06); }
+.trial > div { flex: 1 1 380px; }
+.trial h3 { margin: 0; font: 600 clamp(1.3rem, 2.4vw, 1.8rem)/1.15 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
+.trial p { max-width: 560px; margin: .75rem 0 0; color: var(--body); line-height: 1.7; text-wrap: pretty; }
+.cf-field select { width: 100%; min-height: 50px; padding: .85rem 1rem; border: 1px solid rgba(13, 13, 13, .18); border-radius: .9rem; background: rgba(255, 255, 255, .7); color: var(--ink); font: 400 1rem/1.5 var(--font-sans); }
+.cf-field select:focus { outline: none; border-color: var(--orange-ink); box-shadow: 0 0 0 3px rgba(255, 77, 0, .18); }
+@media (max-width: 900px) {
+  .plans { grid-template-columns: 1fr; }
+}
+.price-note { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 3rem; flex-wrap: wrap; margin-top: 1.5rem; padding: 1.5rem clamp(1.5rem, 3.5vw, 2.5rem); }
+.price-note p { flex: 1 1 380px; max-width: 640px; margin: 0; color: var(--body); line-height: 1.7; text-wrap: pretty; }
+.price-note strong { color: var(--ink); font-weight: 600; }
+@media (max-width: 600px) { .trial .pill, .price-note .pill { width: 100%; } }
+
 /* ---------- Experience ---------- */
 .experience { padding-block: var(--space-section); background: var(--ink); color: var(--cream); }
 .exp-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 7vw, 6rem); align-items: start; }

@@ -445,6 +445,7 @@
           name: f.name.value.trim(),
           email: f.email.value.trim(),
           subject: 'Portfolio inquiry from ' + f.name.value.trim(),
+          budget: f.budget.value || 'Not given',
           message: f.message.value.trim()
         })
       }).then(function (r) { return r.json(); }).then(function (d) {
