@@ -32,7 +32,15 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/start",
+      "destination": "/start/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/terms",
       "destination": "/app.html"
     }
   ]

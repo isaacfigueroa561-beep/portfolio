@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /start/thanks/
+Disallow: /api/
 
 Sitemap: https://isaacfigueroa.com/sitemap.xml
