@@ -642,3 +642,5 @@ html.modal-open { overflow: hidden; }
 .web-addons small { grid-column: 1 / -1; color: var(--muted); font-size: .92rem; line-height: 1.6; }
 .web-cta { grid-column: 1 / -1; justify-self: start; }
 @media (max-width: 900px) { .web-offer { grid-template-columns: 1fr; } .web-cta { justify-self: stretch; justify-content: center; } .plan-badge { right: 1rem; } }
+.web-offer + .web-offer { margin-top: 1rem; }
+.services .price-label:first-of-type { margin-top: clamp(2rem, 4vw, 3rem); }

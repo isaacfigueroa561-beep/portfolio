@@ -1,6 +1,6 @@
-// POST /api/checkout  { offer, name, email, phone, org, graphic, project, deadline, agree, company }
+// POST /api/checkout  { offer, name, email, phone, org, project, deadline, agree, company }
 // Creates a Stripe Checkout Session for a package and returns its URL.
-import { OFFERS, TRIAL_GRAPHICS, amountDueNow } from '../lib/offers.js';
+import { OFFERS, amountDueNow } from '../lib/offers.js';
 import { readJson, send, siteUrl, clean, isEmail, rateLimited } from '../lib/http.js';
 import { stripe, stripeReady } from '../lib/stripe.js';
 
@@ -21,14 +21,12 @@ export default async function handler(req, res) {
     email: clean(b.email, 200).toLowerCase(),
     phone: clean(b.phone, 40),
     org: clean(b.org, 160),
-    graphic: clean(b.graphic, 60),
     project: clean(b.project, 480),
     deadline: clean(b.deadline, 40),
   };
   if (!f.name) return send(res, 400, { error: 'Add your name.', field: 'name' });
   if (!isEmail(f.email)) return send(res, 400, { error: 'Add a valid email.', field: 'email' });
   if (!f.project) return send(res, 400, { error: 'Tell me a little about the project.', field: 'project' });
-  if (offerId === 'basic' && !TRIAL_GRAPHICS.includes(f.graphic)) return send(res, 400, { error: 'Pick which graphic you want.', field: 'graphic' });
   if (b.agree !== true) return send(res, 400, { error: 'Please agree to the terms to continue.', field: 'agree' });
 
   const site = siteUrl(req);

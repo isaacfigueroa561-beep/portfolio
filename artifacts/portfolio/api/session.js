@@ -1,7 +1,7 @@
 // GET /api/session?id=cs_...  → what the welcome page needs to show after payment.
-import { OFFERS, usd, TRIAL_CREDIT_DAYS } from '../lib/offers.js';
+import { OFFERS, usd } from '../lib/offers.js';
 import { send } from '../lib/http.js';
-import { stripe, stripeReady, ensureTrialCode } from '../lib/stripe.js';
+import { stripe, stripeReady } from '../lib/stripe.js';
 
 export default async function handler(req, res) {
   const id = new URL(req.url, 'http://x').searchParams.get('id') || '';
@@ -20,10 +20,6 @@ export default async function handler(req, res) {
       turnaround: offer.turnaround,
       email: s.customer_details?.email || s.customer_email,
     };
-    if (s.metadata.offer === 'basic') {
-      out.trialCode = (await ensureTrialCode(s)).code;
-      out.trialDays = TRIAL_CREDIT_DAYS;
-    }
     return send(res, 200, out);
   } catch (e) {
     console.error('[session]', e.message);

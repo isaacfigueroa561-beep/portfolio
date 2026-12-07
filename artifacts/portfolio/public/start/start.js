@@ -2,13 +2,13 @@
 // Prices here are for display only; the server decides what Stripe charges (lib/offers.js).
 (() => {
   const OFFERS = {
-    basic: { name: 'Trial design', due: '$150', summary: 'One basic event, sermon, or social media graphic, ready to post. If you book a package within 30 days, the $150 comes off.', project: 'What’s the graphic for?' },
     essentials: { name: 'Essentials', due: '$1,100', summary: '2 key graphics, like a sermon series and an event. Each one sized for slides, title slide, lower third, social post, story, and YouTube thumbnail. 2 revision rounds, 5 business days.', project: 'What are the two graphics for?' },
     campaign: { name: 'Campaign', due: '$1,800', summary: '1 key graphic in every size, a 5-post social rollout plus stories, email header, web banner, print flyer, and a 30-second motion bumper. 3 revision rounds, 10 business days.', project: 'What are we launching?' },
     signature: { name: 'Signature Brand', due: '$1,500', dueNote: '50% deposit today · $1,500 on delivery · $3,000 total', summary: 'Logo suite, colors and fonts, brand guidelines PDF, social templates, and a launch graphic set, starting with a 1-on-1 kickoff call. 3–4 weeks.', project: 'Tell me about your church or business', cta: 'Pay deposit' },
   };
   const CALLS = {
     website: { eyebrow: 'Website · from $3,000', title: 'Let’s plan your site.', intro: 'Every site is different, so websites start with a short call. Answer three questions, pick a time, and I’ll send a clear scope and price after we talk.' },
+    systems: { eyebrow: 'Custom system · from $5,000', title: 'Let’s map your system.', intro: 'Tell me how your business runs today and where it gets messy. Pick a time, and after the call I’ll send a clear scope, timeline, and fixed price.' },
     call: { eyebrow: 'Free call', title: 'Let’s talk.', intro: 'Three quick questions so I come to the call ready, then pick a time that works for you.' },
   };
 
@@ -88,9 +88,7 @@
     const body = {
       offer, name: f.name.value, email: f.email.value, org: f.org.value, phone: f.phone.value,
       project: f.project.value, deadline: f.deadline.value, agree: f.agree.checked, company: f.company.value,
-      graphic: offer === 'basic' ? (f.querySelector('[name=graphic]:checked')?.value || '') : '',
     };
-    if (offer === 'basic' && !body.graphic) return fail(f, 'Pick which graphic you want.', 'graphic');
     if (!body.name.trim()) return fail(f, 'Add your name.', 'name');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())) return fail(f, 'Add a valid email.', 'email');
     if (!body.project.trim()) return fail(f, 'Tell me a little about the project.', 'project');

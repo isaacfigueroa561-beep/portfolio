@@ -2,12 +2,6 @@
 // Prices are in cents and only ever read on the server: the browser sends an offer id, never a price.
 
 export const OFFERS = {
-  basic: {
-    name: 'Trial design',
-    price: 15000,
-    summary: 'One basic event, sermon, or social media graphic.',
-    turnaround: '3 business days',
-  },
   essentials: {
     name: 'Essentials',
     price: 110000,
@@ -29,13 +23,8 @@ export const OFFERS = {
   },
 };
 
-// Website builds are scoped on a call first, so they are not sold at checkout.
-export const CALL_OFFERS = ['website', 'call'];
-
-export const TRIAL_GRAPHICS = ['Event graphic', 'Sermon graphic', 'Social media graphic'];
-
-export const TRIAL_CREDIT_CENTS = 15000;
-export const TRIAL_CREDIT_DAYS = 30;
+// Websites and custom systems are scoped on a call first, so they are not sold at checkout.
+export const CALL_OFFERS = ['website', 'systems', 'call'];
 
 export const BOOKING_URL = 'https://calendar.app.google/yTHxRTbA7ZZ2jBc76';
 

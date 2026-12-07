@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#0D0D0D" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
-  <link rel="stylesheet" href="/start/start.css?v=1" />
+  <link rel="stylesheet" href="/start/start.css?v=2" />
 </head>
 <body>
 <header class="top">
@@ -22,11 +22,6 @@
 
     <div class="video" id="w-video">
       <p>A 60-second welcome from Isaac goes here.<br />(Record it once; every new client sees it.)</p>
-    </div>
-
-    <div class="code" id="w-code" hidden>
-      <div><p class="eyebrow" style="margin:0 0 .4rem">Your $150 credit</p><b id="w-code-value"></b></div>
-      <p style="margin:0;max-width:360px;color:var(--body)">Use this code at checkout on any package within <span id="w-days">30</span> days and the $150 comes off.</p>
     </div>
 
     <ol class="next steps">
@@ -51,12 +46,11 @@
     if (d.offerName) $('w-eyebrow').textContent = d.offerName + (d.paid ? ' · ' + d.paid + ' paid' : '');
     if (d.turnaround) $('w-turnaround').textContent = 'You’ll see it within ' + d.turnaround + '.';
     if (d.balance) $('w-lede').innerHTML = 'Your deposit is in and your spot is held. The remaining <strong>' + d.balance + '</strong> is due on delivery. I’ll email you to book our kickoff call.';
-    if (d.trialCode) { $('w-code').hidden = false; $('w-code-value').textContent = d.trialCode; $('w-days').textContent = d.trialDays || 30; }
   };
   const demo = q.get('demo');
   if (demo) {
-    const names = { basic: 'Trial design', essentials: 'Essentials', campaign: 'Campaign', signature: 'Signature Brand' };
-    set({ firstName: q.get('name') || '', offerName: (names[demo] || 'Package') + ' · preview, no charge', trialCode: demo === 'basic' ? 'TRIAL-DEMO00' : '', balance: demo === 'signature' ? '$1,500' : '' });
+    const names = { essentials: 'Essentials', campaign: 'Campaign', signature: 'Signature Brand' };
+    set({ firstName: q.get('name') || '', offerName: (names[demo] || 'Package') + ' · preview, no charge', balance: demo === 'signature' ? '$1,500' : '' });
     return;
   }
   const id = q.get('session_id');

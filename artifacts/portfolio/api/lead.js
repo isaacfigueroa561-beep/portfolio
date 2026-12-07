@@ -1,4 +1,4 @@
-// POST /api/lead  { path: 'website' | 'call', name, email, phone, org, kind, need, budget, timeline, addons[] }
+// POST /api/lead  { path: 'website' | 'systems' | 'call', name, email, phone, org, kind, need, budget, timeline, addons[] }
 // Files a call request in Trello, then the page sends the visitor to the booking calendar.
 import { BOOKING_URL } from '../lib/offers.js';
 import { readJson, send, clean, isEmail, rateLimited } from '../lib/http.js';
@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   if (!b) return send(res, 400, { error: 'Bad request' });
   if (b.company) return send(res, 200, { bookingUrl: BOOKING_URL }); // honeypot
 
-  const path = b.path === 'website' ? 'website' : 'call';
+  const path = ['website', 'systems'].includes(b.path) ? b.path : 'call';
   const f = {
     name: clean(b.name, 120),
     email: clean(b.email, 200).toLowerCase(),
@@ -30,7 +30,7 @@ export default async function handler(req, res) {
 
   try {
     await addCard('lead', {
-      name: `${path === 'website' ? '🌐 Website' : '📞 Call'} · ${f.org || f.name}`,
+      name: `${{ website: '🌐 Website', systems: '⚙️ System', call: '📞 Call' }[path]} · ${f.org || f.name}`,
       desc: lines([
         ['Name', f.name], ['Email', f.email], ['Phone', f.phone], ['Church / business', f.org],
         ['Type', f.kind], ['Budget', f.budget], ['Timeline', f.timeline],

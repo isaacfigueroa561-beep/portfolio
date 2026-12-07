@@ -52,32 +52,3 @@ export function verifyWebhook(rawBody, header, secret, toleranceSec = 300) {
   return sigs.some((s) => s.length === expected.length && crypto.timingSafeEqual(Buffer.from(s), Buffer.from(expected)));
 }
 
-// $150 trial credit: one coupon, one single-use promotion code per trial purchase.
-import { TRIAL_CREDIT_CENTS, TRIAL_CREDIT_DAYS, OFFERS } from './offers.js';
-const COUPON_ID = 'trial-credit-150';
-
-export function trialCodeFor(sessionId) {
-  return 'TRIAL-' + crypto.createHash('sha256').update(sessionId).digest('hex').slice(0, 6).toUpperCase();
-}
-
-export async function ensureTrialCode(session) {
-  const code = trialCodeFor(session.id);
-  const found = await stripe('GET', '/promotion_codes', { code, limit: 1 });
-  if (found.data?.length) return found.data[0];
-  try {
-    await stripe('GET', `/coupons/${COUPON_ID}`);
-  } catch (e) {
-    if (e.status !== 404) throw e;
-    await stripe('POST', '/coupons', {
-      id: COUPON_ID, name: '$150 trial credit', amount_off: TRIAL_CREDIT_CENTS, currency: 'usd', duration: 'once',
-    }, { idempotencyKey: 'coupon-' + COUPON_ID });
-  }
-  return stripe('POST', '/promotion_codes', {
-    coupon: COUPON_ID,
-    code,
-    max_redemptions: 1,
-    expires_at: Math.floor(Date.now() / 1000) + TRIAL_CREDIT_DAYS * 86400,
-    restrictions: { minimum_amount: OFFERS.essentials.price, minimum_amount_currency: 'usd' },
-    metadata: { from_session: session.id },
-  }, { idempotencyKey: 'promo-' + session.id });
-}

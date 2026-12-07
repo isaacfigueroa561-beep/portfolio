@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#0D0D0D" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/start/start.css?v=1" />
+  <link rel="stylesheet" href="/start/start.css?v=2" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -26,21 +26,35 @@
   <section class="step" id="step-pick" aria-labelledby="pick-title">
     <p class="eyebrow">Start a project</p>
     <h1 id="pick-title">What do you <em>need?</em></h1>
-    <p class="lede">Pick a package and pay online to start today, or book a free call if you&rsquo;d rather talk first. No contracts, and you own every file.</p>
+    <p class="lede">Websites and systems start with a short call and a fixed quote. Creative packages you can buy right here and start today. No contracts, and you own everything.</p>
 
+    <h2 class="group-label">Websites &amp; Systems</h2>
     <div class="choices" role="list">
-      <button class="choice" type="button" data-offer="basic" role="listitem">
-        <span class="choice-tag">Try it</span>
-        <span class="choice-name">Trial design</span>
-        <span class="choice-price">$150</span>
-        <span class="choice-desc">One event, sermon, or social graphic. The $150 comes off a package within 30 days.</span>
+      <button class="choice choice--feature" type="button" data-offer="website" role="listitem">
+        <span class="choice-name">Website</span>
+        <span class="choice-price"><small>from</small> $3,000</span>
+        <span class="choice-desc">Custom design and build. Add SEO build-out (+$750) or a CMS (+$500). Starts with a quick call.</span>
       </button>
+      <button class="choice choice--feature" type="button" data-offer="systems" role="listitem">
+        <span class="choice-name">Custom system</span>
+        <span class="choice-price"><small>from</small> $5,000</span>
+        <span class="choice-desc">Client portals, booking-to-payment flows, and automations. Care plans from $300/mo. Starts with a call.</span>
+      </button>
+      <button class="choice choice--quiet" type="button" data-offer="call" role="listitem">
+        <span class="choice-name">Not sure yet</span>
+        <span class="choice-price">Free call</span>
+        <span class="choice-desc">15 minutes to talk through what you need. I&rsquo;ll point you to the right fit.</span>
+      </button>
+    </div>
+
+    <h2 class="group-label">Creative packages <span>Buy online, start today</span></h2>
+    <div class="choices" role="list">
       <button class="choice" type="button" data-offer="essentials" role="listitem">
         <span class="choice-name">Essentials</span>
         <span class="choice-price">$1,100</span>
         <span class="choice-desc">2 key graphics, sized for slides, social, stories, and YouTube. 5 business days.</span>
       </button>
-      <button class="choice choice--feature" type="button" data-offer="campaign" role="listitem">
+      <button class="choice" type="button" data-offer="campaign" role="listitem">
         <span class="choice-tag">Most popular</span>
         <span class="choice-name">Campaign</span>
         <span class="choice-price">$1,800</span>
@@ -51,18 +65,8 @@
         <span class="choice-price">$3,000</span>
         <span class="choice-desc">Logo suite, brand guidelines, templates, and a launch set. Start with a 50% deposit.</span>
       </button>
-      <button class="choice choice--quiet" type="button" data-offer="website" role="listitem">
-        <span class="choice-name">Website</span>
-        <span class="choice-price"><small>from</small> $3,000</span>
-        <span class="choice-desc">Custom design and build. Add SEO build-out (+$750) or a CMS (+$500). Starts with a call.</span>
-      </button>
-      <button class="choice choice--quiet" type="button" data-offer="call" role="listitem">
-        <span class="choice-name">Not sure yet</span>
-        <span class="choice-price">Free call</span>
-        <span class="choice-desc">15 minutes to talk through what you need. I&rsquo;ll point you to the right fit.</span>
-      </button>
     </div>
-    <p class="promise">If the first draft isn&rsquo;t right, I&rsquo;ll redo it free.</p>
+    <p class="promise">Creative packages: if the first draft isn&rsquo;t right, I&rsquo;ll redo it free.</p>
   </section>
 
   <!-- STEP 2a: package brief + checkout -->
@@ -83,12 +87,6 @@
 
       <form class="card form" id="buy-form" novalidate>
         <input type="hidden" name="offer" />
-        <fieldset class="graphic-pick" data-only="basic">
-          <legend>Which graphic?</legend>
-          <label class="radio"><input type="radio" name="graphic" value="Event graphic" /> <span>Event graphic</span></label>
-          <label class="radio"><input type="radio" name="graphic" value="Sermon graphic" /> <span>Sermon graphic</span></label>
-          <label class="radio"><input type="radio" name="graphic" value="Social media graphic" /> <span>Social media graphic</span></label>
-        </fieldset>
         <div class="row">
           <label class="field"><span>Your name</span><input name="name" autocomplete="name" required /></label>
           <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
@@ -103,7 +101,7 @@
         <label class="check"><input type="checkbox" name="agree" /> <span>I agree to the <a href="/terms" target="_blank" rel="noopener">terms</a>. Includes the revision rounds listed; the free redo covers the first draft.</span></label>
         <p class="status" role="status" aria-live="polite"></p>
         <button class="btn btn--orange" type="submit"><span data-f="cta">Continue to payment</span> <span aria-hidden="true">→</span></button>
-        <p class="fine">🔒 Secure checkout by Stripe. Have a trial credit code? Enter it on the next screen.</p>
+        <p class="fine">🔒 Secure checkout by Stripe. Card, Apple Pay, or Google Pay.</p>
       </form>
     </div>
   </section>
@@ -157,6 +155,6 @@
 <footer class="foot">
   <p>Isaac Figueroa · Las Vegas, NV · <a href="mailto:figgycrtv@gmail.com">figgycrtv@gmail.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
 </footer>
-<script src="/start/start.js?v=1" defer></script>
+<script src="/start/start.js?v=2" defer></script>
 </body>
 </html>

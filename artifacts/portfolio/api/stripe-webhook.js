@@ -1,9 +1,9 @@
 // POST /api/stripe-webhook  (Stripe → site)
-// checkout.session.completed → "Paid, start" card (+ trial credit code for $150 trials)
+// checkout.session.completed → "Paid, start" card
 // checkout.session.expired   → "Didn't finish checkout" card with Stripe's recovery link
-import { OFFERS, usd, TRIAL_CREDIT_DAYS } from '../lib/offers.js';
+import { OFFERS, usd } from '../lib/offers.js';
 import { readRawBody, send } from '../lib/http.js';
-import { verifyWebhook, ensureTrialCode, stripeReady } from '../lib/stripe.js';
+import { verifyWebhook, stripeReady } from '../lib/stripe.js';
 import { addCard, lines } from '../lib/trello.js';
 
 export default async function handler(req, res) {
@@ -22,8 +22,6 @@ export default async function handler(req, res) {
 
   try {
     if (event.type === 'checkout.session.completed' && s.payment_status === 'paid') {
-      let trialCode = '';
-      if (m.offer === 'basic') trialCode = (await ensureTrialCode(s)).code;
       const paid = usd(s.amount_total || 0);
       const deadline = m.deadline ? new Date(m.deadline + 'T17:00:00').toISOString() : undefined;
       await addCard('paid', {
@@ -32,12 +30,10 @@ export default async function handler(req, res) {
         desc: lines([
           ['Package', `${offer.name}${offer.deposit ? ` (deposit paid, ${usd(offer.price - (s.amount_total || 0))} due on delivery)` : ''}`],
           ['Paid', `${paid}${s.total_details?.amount_discount ? ` (after ${usd(s.total_details.amount_discount)} credit)` : ''}`],
-          ['Graphic', m.graphic],
           ['Name', m.name], ['Email', m.email], ['Phone', m.phone], ['Church / business', m.org],
           ['Needed by', m.deadline],
           ['Project', m.project],
           ['Includes', offer.summary], ['Turnaround', offer.turnaround],
-          ['Trial credit code', trialCode && `${trialCode} ($150 off a package, ${TRIAL_CREDIT_DAYS} days)`],
           ['Stripe', `https://dashboard.stripe.com/${s.livemode ? '' : 'test/'}payments/${s.payment_intent}`],
         ]),
       });
