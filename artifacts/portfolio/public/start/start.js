@@ -102,7 +102,7 @@
   async function post(url, body) {
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw Object.assign(new Error(data.error || 'Something went wrong. Please try again.'), { field: data.field });
+    if (!r.ok) throw Object.assign(new Error(data.error || 'Something went wrong. Please try again.'), { field: data.field, notified: data.notified });
     return data;
   }
 
@@ -126,6 +126,7 @@
       const { url } = await post('/api/checkout', body);
       location.href = url;
     } catch (err) {
+      if (err.notified) { $('.status', f).textContent = err.message; return; } // brief received; invoice by email
       btn.disabled = false;
       fail(f, err.message, err.field);
     }

@@ -5,6 +5,17 @@ const API = 'https://api.stripe.com/v1';
 
 export const stripeReady = () => Boolean(process.env.STRIPE_SECRET_KEY);
 
+// Test keys on the live site would send real clients to a checkout that can't take real money.
+// Until live keys are in, production treats a test key as "checkout not open yet".
+// Set STRIPE_ALLOW_TEST_CHECKOUT=true in Vercel to try test checkout on the live site on purpose.
+export const checkoutOpen = () => {
+  const key = process.env.STRIPE_SECRET_KEY || '';
+  if (!key) return false;
+  const testKey = /^(sk|rk)_test_/.test(key);
+  if (testKey && process.env.VERCEL_ENV === 'production' && process.env.STRIPE_ALLOW_TEST_CHECKOUT !== 'true') return false;
+  return true;
+};
+
 function encode(obj, prefix = '', out = []) {
   for (const [k, v] of Object.entries(obj)) {
     if (v === undefined || v === null) continue;

@@ -20,19 +20,6 @@ const LANGUAGES = [
 
 const EXPERIENCE = [
   {
-    start: "2025",
-    end: "Present",
-    title: "Founder & Creative Director",
-    company: "Wave Creative House / Remote",
-    bullets: [
-      "Founded and run a remote creative studio delivering brand identity, web design, and marketing design for small brands and businesses.",
-      "Design and build marketing websites end to end, including Assunta, a heritage Italian food brand, Little Pilot, a marketing agency, and a seasonal holiday campaign site.",
-      "Own each project from discovery and concept through art direction, design, build, and handoff, including scope, timeline, and the client relationship.",
-      "Build complete identity systems covering logo, type, color, and brand guidelines, plus the social and print assets that run on them.",
-      "Built the studio's own brand, website, and operating system from zero with a business partner.",
-    ],
-  },
-  {
     start: "2021",
     end: "2026",
     title: "Creative Designer",
@@ -106,7 +93,6 @@ export function ResumePage() {
             <div className="flex flex-col items-start md:items-end font-sans font-light text-sm text-muted-foreground">
               <a href="mailto:isaacfigueroa561@gmail.com" className="hover:text-[#F5F0E8] transition-colors">isaacfigueroa561@gmail.com</a>
               <a href="tel:+17027880115" className="hover:text-[#F5F0E8] transition-colors">+1 (702) 788-0115</a>
-              <a href="https://wavecreativehouse.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#F5F0E8] transition-colors">wavecreativehouse.com</a>
             </div>
           </div>
         </div>

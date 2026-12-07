@@ -2,7 +2,7 @@
 // Creates a Stripe Checkout Session for a package and returns its URL.
 import { OFFERS, amountDueNow } from '../lib/offers.js';
 import { readJson, send, siteUrl, clean, isEmail, rateLimited } from '../lib/http.js';
-import { stripe, stripeReady } from '../lib/stripe.js';
+import { stripe, checkoutOpen } from '../lib/stripe.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
@@ -32,9 +32,9 @@ export default async function handler(req, res) {
   const site = siteUrl(req);
   const due = amountDueNow(offer);
 
-  if (!stripeReady()) {
+  if (!checkoutOpen()) {
     if (process.env.VERCEL_ENV === 'production') {
-      // Live site before Stripe is connected: the page already emailed Isaac the brief.
+      // Live site without live Stripe keys: the page already emailed Isaac the brief.
       return send(res, 503, { error: 'Online checkout opens soon. I got your details and will email you an invoice within one business day.', notified: true });
     }
     // Local preview without Stripe keys: skip payment and show the welcome page.

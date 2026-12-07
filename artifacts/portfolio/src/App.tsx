@@ -2035,9 +2035,9 @@ function Home() {
               ABOUT ISAAC
             </div>
             <p className="font-sans font-light text-lg md:text-xl text-[#14110D] leading-loose max-w-xl mb-8">
-              Creative director and studio founder with 6+ years of brand and campaign work, including design for 500+ churches and non-profits across the U.S. I run identity, web, social, and print end to end, from concept through final delivery, and I move fast without losing the craft.
+              Designer and builder with 6+ years of brand and campaign work, including design for 500+ churches and non-profits across the U.S. I run identity, web, social, and print end to end, from concept through final delivery, and I move fast without losing the craft.
             </p>
-            <p className="font-sans font-light italic text-sm md:text-base text-[#14110D]/70 max-w-xl mb-12">Founder &amp; Creative Director at Wave Creative House. Open to remote creative roles.</p>
+            <p className="font-sans font-light italic text-sm md:text-base text-[#14110D]/70 max-w-xl mb-12">Systems &amp; Brand Designer at CRTVLY. Senior Designer at The Brand Department.</p>
 
             <div className="flex flex-wrap gap-3 rounded-none">
               {[
@@ -2150,17 +2150,6 @@ function Home() {
 
         <div className="flex flex-col rounded-none">
           {[
-            {
-              year: "2025-PRESENT",
-              role: "FOUNDER & CREATIVE DIRECTOR",
-              company: "WAVE CREATIVE HOUSE",
-              bullets: [
-                "Founded and run a remote creative studio delivering brand identity, web design, and marketing design for small brands and businesses.",
-                "Design and build marketing websites end to end, including Assunta, a heritage Italian food brand, Little Pilot, a marketing agency, and a seasonal holiday campaign site.",
-                "Own each project from discovery and concept through art direction, design, build, and handoff, including scope, timeline, and the client relationship.",
-                "Built the studio's own brand, website, and operating system from zero with a business partner."
-              ]
-            },
             {
               year: "2021-2026",
               role: "CREATIVE DESIGNER",
