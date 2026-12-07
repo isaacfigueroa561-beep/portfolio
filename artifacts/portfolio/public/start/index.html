@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#0D0D0D" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/start/start.css?v=2" />
+  <link rel="stylesheet" href="/start/start.css?v=4" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -29,38 +29,38 @@
     <p class="lede">Websites and systems start with a short call and a fixed quote. Creative packages you can buy right here and start today. No contracts, and you own everything.</p>
 
     <h2 class="group-label">Websites &amp; Systems</h2>
-    <div class="choices" role="list">
-      <button class="choice choice--feature" type="button" data-offer="website" role="listitem">
+    <div class="choices">
+      <button class="choice choice--feature" type="button" data-offer="website">
         <span class="choice-name">Website</span>
         <span class="choice-price"><small>from</small> $3,000</span>
         <span class="choice-desc">Custom design and build. Add SEO build-out (+$750) or a CMS (+$500). Starts with a quick call.</span>
       </button>
-      <button class="choice choice--feature" type="button" data-offer="systems" role="listitem">
+      <button class="choice choice--feature" type="button" data-offer="systems">
         <span class="choice-name">Custom system</span>
         <span class="choice-price"><small>from</small> $5,000</span>
         <span class="choice-desc">Client portals, booking-to-payment flows, and automations. Care plans from $300/mo. Starts with a call.</span>
       </button>
-      <button class="choice choice--quiet" type="button" data-offer="call" role="listitem">
+      <button class="choice choice--quiet" type="button" data-offer="call">
         <span class="choice-name">Not sure yet</span>
         <span class="choice-price">Free call</span>
-        <span class="choice-desc">15 minutes to talk through what you need. I&rsquo;ll point you to the right fit.</span>
+        <span class="choice-desc">30 minutes to talk through what you need. I&rsquo;ll point you to the right fit.</span>
       </button>
     </div>
 
     <h2 class="group-label">Creative packages <span>Buy online, start today</span></h2>
-    <div class="choices" role="list">
-      <button class="choice" type="button" data-offer="essentials" role="listitem">
+    <div class="choices">
+      <button class="choice" type="button" data-offer="essentials">
         <span class="choice-name">Essentials</span>
         <span class="choice-price">$1,100</span>
         <span class="choice-desc">2 key graphics, sized for slides, social, stories, and YouTube. 5 business days.</span>
       </button>
-      <button class="choice" type="button" data-offer="campaign" role="listitem">
+      <button class="choice" type="button" data-offer="campaign">
         <span class="choice-tag">Most popular</span>
         <span class="choice-name">Campaign</span>
         <span class="choice-price">$1,800</span>
         <span class="choice-desc">A full launch: every size, social rollout, print, and a 30-second motion bumper. 10 business days.</span>
       </button>
-      <button class="choice" type="button" data-offer="signature" role="listitem">
+      <button class="choice" type="button" data-offer="signature">
         <span class="choice-name">Signature Brand</span>
         <span class="choice-price">$3,000</span>
         <span class="choice-desc">Logo suite, brand guidelines, templates, and a launch set. Start with a 50% deposit.</span>
@@ -71,7 +71,7 @@
 
   <!-- STEP 2a: package brief + checkout -->
   <section class="step" id="step-buy" aria-labelledby="buy-title" hidden>
-    <button class="back" type="button" data-back>← All options</button>
+    <button class="back" type="button" data-back><span aria-hidden="true">←</span> All options</button>
     <div class="split">
       <div>
         <p class="eyebrow" id="buy-eyebrow">Package</p>
@@ -88,18 +88,18 @@
       <form class="card form" id="buy-form" novalidate>
         <input type="hidden" name="offer" />
         <div class="row">
-          <label class="field"><span>Your name</span><input name="name" autocomplete="name" required /></label>
-          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label class="field"><span>Your name <i>(required)</i></span><input name="name" autocomplete="name" required aria-required="true" /></label>
+          <label class="field"><span>Email <i>(required)</i></span><input name="email" type="email" autocomplete="email" inputmode="email" required aria-required="true" /></label>
         </div>
         <div class="row">
           <label class="field"><span>Business or organization</span><input name="org" autocomplete="organization" /></label>
-          <label class="field"><span>Phone <i>(for quick updates)</i></span><input name="phone" type="tel" autocomplete="tel" /></label>
+          <label class="field"><span>Phone <i>(for quick updates)</i></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
         </div>
-        <label class="field"><span data-f="projectLabel">What&rsquo;s it for?</span><textarea name="project" rows="3" maxlength="480" required placeholder="Series or event name, dates, the vibe you want, anything I should know."></textarea></label>
+        <label class="field"><span><span data-f="projectLabel">What&rsquo;s it for?</span> <i>(required)</i></span><textarea name="project" rows="3" maxlength="480" required aria-required="true" placeholder="Series or event name, dates, the vibe you want, anything I should know."></textarea></label>
         <label class="field"><span>Need it by <i>(optional)</i></span><input name="deadline" type="date" /></label>
-        <input class="trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <label class="check"><input type="checkbox" name="agree" /> <span>I agree to the <a href="/terms" target="_blank" rel="noopener">terms</a>. Includes the revision rounds listed; the free redo covers the first draft.</span></label>
-        <p class="status" role="status" aria-live="polite"></p>
+        <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
+        <label class="check"><input type="checkbox" name="agree" required aria-required="true" /> <span>I agree to the <a href="/terms" target="_blank" rel="noopener">terms<span class="sr-only"> (opens in a new tab)</span></a>. Includes the revision rounds listed; the free redo covers the first draft.</span></label>
+        <p class="status" role="alert" aria-live="assertive"></p>
         <button class="btn btn--orange" type="submit"><span data-f="cta">Continue to payment</span> <span aria-hidden="true">→</span></button>
         <p class="fine">🔒 Secure checkout by Stripe. Card, Apple Pay, or Google Pay.</p>
       </form>
@@ -108,7 +108,7 @@
 
   <!-- STEP 2b: quick questions, then the calendar -->
   <section class="step" id="step-call" aria-labelledby="call-title" hidden>
-    <button class="back" type="button" data-back>← All options</button>
+    <button class="back" type="button" data-back><span aria-hidden="true">←</span> All options</button>
     <div class="split">
       <div>
         <p class="eyebrow" data-f="callEyebrow">Free call</p>
@@ -116,23 +116,23 @@
         <p class="sum" data-f="callIntro">Three quick questions so I come to the call ready, then pick a time that works for you.</p>
         <ol class="next">
           <li><b>Answer 3 questions.</b> About a minute.</li>
-          <li><b>Pick a time.</b> 15 minutes, this week.</li>
+          <li><b>Pick a time.</b> A 30-minute video call.</li>
           <li><b>Get a clear plan.</b> Scope and price in your inbox after the call.</li>
         </ol>
       </div>
       <form class="card form" id="call-form" novalidate>
         <input type="hidden" name="path" />
         <div class="row">
-          <label class="field"><span>Your name</span><input name="name" autocomplete="name" required /></label>
-          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label class="field"><span>Your name <i>(required)</i></span><input name="name" autocomplete="name" required aria-required="true" /></label>
+          <label class="field"><span>Email <i>(required)</i></span><input name="email" type="email" autocomplete="email" inputmode="email" required aria-required="true" /></label>
         </div>
         <div class="row">
           <label class="field"><span>Business or organization</span><input name="org" autocomplete="organization" /></label>
-          <label class="field"><span>Phone <i>(optional)</i></span><input name="phone" type="tel" autocomplete="tel" /></label>
+          <label class="field"><span>Phone <i>(optional)</i></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
         </div>
         <label class="field"><span>1. What kind of organization?</span>
           <select name="kind"><option>Business</option><option>Non-profit or organization</option><option>Church or ministry</option><option>Other</option></select></label>
-        <label class="field"><span>2. What do you need?</span><textarea name="need" rows="3" required></textarea></label>
+        <label class="field"><span>2. What do you need? <i>(required)</i></span><textarea name="need" rows="3" required aria-required="true"></textarea></label>
         <fieldset class="addons" data-only="website">
           <legend>Interested in</legend>
           <label class="check"><input type="checkbox" name="addons" value="SEO build-out" /> <span>SEO build-out <i>+$750</i></span></label>
@@ -144,17 +144,27 @@
           <label class="field"><span>Timeline</span>
             <select name="timeline"><option value="">Choose one</option><option>ASAP</option><option>This month</option><option>1–3 months</option><option>Just exploring</option></select></label>
         </div>
-        <input class="trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <p class="status" role="status" aria-live="polite"></p>
-        <button class="btn btn--dark" type="submit">Pick a time <span aria-hidden="true">→</span></button>
+        <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
+        <p class="status" role="alert" aria-live="assertive"></p>
+        <button class="btn btn--dark" type="submit">Next: pick a time <span aria-hidden="true">→</span></button>
       </form>
     </div>
+  </section>
+  <!-- STEP 3: answers sent, pick a time right here -->
+  <section class="step" id="step-booked" aria-labelledby="booked-title" hidden>
+    <p class="eyebrow">Step 2 of 2</p>
+    <h2 id="booked-title">Got it<span data-f="bookedName"></span>. Now pick a time.</h2>
+    <p class="sum">I already have your answers, so the call can get right to it. Choose any open slot below and you&rsquo;ll get a calendar invite by email.</p>
+    <div class="cal">
+      <iframe data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ04si2CZqOjx7FbSZtnCmyoTFLUK3kRNDKAn_O3JxQakB-HVyz2fQSYqY49LIzFYJEbEZ1h6x36?gv=true" title="Book a call with Isaac Figueroa" loading="lazy"></iframe>
+    </div>
+    <p class="fine cal-fallback">Calendar not loading? <a href="https://calendar.app.google/yTHxRTbA7ZZ2jBc76" target="_blank" rel="noopener">Open it in a new tab<span class="sr-only"> (opens in a new tab)</span></a> or email <a href="mailto:figgycrtv@gmail.com">figgycrtv@gmail.com</a>.</p>
   </section>
 </main>
 
 <footer class="foot">
   <p>Isaac Figueroa · Las Vegas, NV · <a href="mailto:figgycrtv@gmail.com">figgycrtv@gmail.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
 </footer>
-<script src="/start/start.js?v=4" defer></script>
+<script src="/start/start.js?v=5" defer></script>
 </body>
 </html>

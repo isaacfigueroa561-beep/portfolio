@@ -33,11 +33,12 @@ function LegalLayout({ title, updated, children }: { title: string; updated: str
 
 export function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" updated="August 19, 2026">
+    <LegalLayout title="Privacy Policy" updated="December 7, 2026">
       <section>
         <h2>Overview</h2>
         <p>
-          This site (isaacfigueroa.com) is operated by Isaac Figueroa as a personal portfolio. This
+          This site (isaacfigueroa.com) is operated by Isaac Figueroa to show my work and sell design,
+          website, and systems services. This
           policy explains what information is collected when you use the site and how it's used. By
           using this site, you agree to the collection and use of information as described here.
         </p>
@@ -46,9 +47,10 @@ export function PrivacyPolicy() {
       <section>
         <h2>Information You Provide</h2>
         <p>
-          If you submit the contact form or book a call, I collect the information you enter: name,
-          email, phone number, project details, and any message content. This information is used
-          solely to respond to your inquiry and discuss potential work. It is not sold or shared with
+          If you submit the contact form, start a project, book a call, or buy a package, I collect
+          the information you enter: name, email, phone number, business or organization, project
+          details, and any message content. This information is used to respond to you, deliver the
+          work you buy, and keep basic business records. It is not sold or shared with
           third parties, other than the service providers below that process it on my behalf.
         </p>
       </section>
@@ -76,9 +78,12 @@ export function PrivacyPolicy() {
         <h2>Third Party Services</h2>
         <p>Data submitted or collected may pass through the following third party services:</p>
         <ul>
-          <li>Web3Forms: processes contact form submissions</li>
-          <li>Google Analytics / Meta Pixel: site and ad performance analytics</li>
-          <li>Scheduling provider: processes call booking requests</li>
+          <li>Stripe: processes payments. Card details go directly to Stripe and are never seen or stored by me.</li>
+          <li>Web3Forms: emails me your form and project details</li>
+          <li>Trello: where I organize your project internally</li>
+          <li>Google Calendar: processes call bookings</li>
+          <li>Vercel: hosts this site</li>
+          <li>Google Analytics / Tag Manager / Meta Pixel: site and ad performance analytics</li>
         </ul>
         <p>Each of these services has its own privacy policy governing how it handles your data.</p>
       </section>
@@ -86,8 +91,8 @@ export function PrivacyPolicy() {
       <section>
         <h2>Data Retention</h2>
         <p>
-          Contact form and booking submissions are retained only as long as needed to respond to your
-          inquiry and for basic business recordkeeping, after which they may be deleted.
+          Inquiries and booking requests are kept only as long as needed to respond to you. Order and
+          payment records are kept as long as required for tax and accounting purposes.
         </p>
       </section>
 
@@ -121,13 +126,13 @@ export function PrivacyPolicy() {
 
 export function TermsAndConditions() {
   return (
-    <LegalLayout title="Terms &amp; Conditions" updated="August 19, 2026">
+    <LegalLayout title="Terms &amp; Conditions" updated="December 7, 2026">
       <section>
         <h2>Agreement</h2>
         <p>
-          These terms govern your use of isaacfigueroa.com, a personal portfolio site operated by
-          Isaac Figueroa ("I," "me"). By browsing the site or submitting a form, you agree to these
-          terms.
+          These terms govern your use of isaacfigueroa.com and any package or project you buy here
+          from Isaac Figueroa ("I," "me"). By browsing the site, submitting a form, or paying for a
+          package, you agree to these terms.
         </p>
       </section>
 
@@ -151,11 +156,58 @@ export function TermsAndConditions() {
       </section>
 
       <section>
-        <h2>Inquiries &amp; Project Work</h2>
+        <h2>Inquiries &amp; Calls</h2>
         <p>
-          Submitting the contact form or booking a call does not create a contract or working
-          relationship. That happens only once a scope, timeline, and payment terms are agreed to
-          separately, in writing, for a specific project.
+          Submitting the contact form or booking a call does not create a contract. Websites and
+          custom systems are quoted after a call; that work begins once you accept a written scope,
+          timeline, and price and pay the deposit stated in it.
+        </p>
+      </section>
+
+      <section>
+        <h2>Creative Packages &amp; Payment</h2>
+        <p>
+          Creative packages (Essentials, Campaign, and Signature Brand) are sold at the prices shown
+          on this site, in US dollars, through Stripe. Essentials and Campaign are paid in full at
+          checkout. Signature Brand starts with a 50% deposit; the remaining balance is due before
+          final files are delivered. Paying creates an agreement for the work described in the
+          package you chose.
+        </p>
+      </section>
+
+      <section>
+        <h2>Timelines</h2>
+        <p>
+          Turnaround times are in business days and start once I have your project details and any
+          files I need. If I&rsquo;m waiting on information or feedback from you, the timeline pauses
+          until I receive it.
+        </p>
+      </section>
+
+      <section>
+        <h2>Revisions &amp; the Free Redo</h2>
+        <p>
+          Each package includes the number of revision rounds listed. If the first draft misses the
+          direction you described, I&rsquo;ll redo it once at no charge. Changes beyond the included
+          rounds, or new requests outside the package, are quoted separately before I do them.
+        </p>
+      </section>
+
+      <section>
+        <h2>Cancellations &amp; Refunds</h2>
+        <p>
+          If you cancel before I start work, you&rsquo;ll get a full refund. Once work has started,
+          payments are non-refundable, and the free redo above is how I make things right. If I
+          can&rsquo;t deliver the work, you&rsquo;ll get a refund for whatever wasn&rsquo;t delivered.
+        </p>
+      </section>
+
+      <section>
+        <h2>Ownership of Your Files</h2>
+        <p>
+          Once your package is paid in full, you own the final files I deliver and can use them
+          however you like. Fonts, stock photos, and other licensed assets remain under their own
+          licenses. I may show the finished work in my portfolio unless you ask me not to.
         </p>
       </section>
 

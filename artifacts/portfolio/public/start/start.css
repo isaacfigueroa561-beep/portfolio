@@ -72,13 +72,9 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--orange-ink)
 [aria-invalid=true] { border-color: var(--orange-ink) !important; }
 fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: .5rem; }
 legend { margin-bottom: .5rem; padding: 0; }
-.radio { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 52px; padding: .5rem; border: 1px solid rgba(20, 17, 13, .28); border-radius: .75rem; background: #fff; cursor: pointer; text-align: center; font-size: .92rem; font-weight: 500; }
-.radio input { position: absolute; opacity: 0; pointer-events: none; }
-.radio:has(input:checked) { border-color: var(--ink); background: var(--ink); color: var(--cream); }
-.radio:has(input:focus-visible) { outline: 2px solid var(--orange-ink); outline-offset: 2px; }
 .check { display: flex; align-items: flex-start; gap: .65rem; color: var(--body); font-size: .92rem; line-height: 1.5; cursor: pointer; }
 .check input { flex: none; width: 20px; height: 20px; margin: .1rem 0 0; accent-color: var(--ink); }
-.trap { position: absolute; left: -9999px; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .status { min-height: 1.5em; margin: 0; color: var(--orange-ink); font-weight: 500; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 56px; padding: 0 2rem; border: 0; border-radius: 999px; font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: transform .3s var(--ease), background .2s; }
 .btn:active { transform: scale(.97); }
@@ -109,3 +105,14 @@ legend { margin-bottom: .5rem; padding: 0; }
   .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Booking step: Google appointment calendar inside the page */
+.cal { margin-top: 2rem; border: 1px solid var(--line); border-radius: 1.5rem; overflow: hidden; background: #fff; }
+.cal iframe { display: block; width: 100%; height: min(760px, 85vh); border: 0; }
+.cal-fallback { margin-top: 1rem; text-align: left; }
+.field > span > i, .field > span i { color: var(--muted); font-style: normal; font-weight: 400; }
+@media (max-width: 600px) { .cal iframe { height: 80vh; } }
+
+/* Headings focused by script after a step change: no ring, the step change itself is the cue */
+[tabindex="-1"]:focus { outline: none; }
+.choice--feature .choice-price small { color: var(--on-dark); }

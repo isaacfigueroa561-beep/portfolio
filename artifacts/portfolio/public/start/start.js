@@ -14,7 +14,7 @@
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const steps = { pick: $('#step-pick'), buy: $('#step-buy'), call: $('#step-call') };
+  const steps = { pick: $('#step-pick'), buy: $('#step-buy'), call: $('#step-call'), booked: $('#step-booked') };
   const buyForm = $('#buy-form');
   const callForm = $('#call-form');
 
@@ -68,10 +68,12 @@
   [buyForm, callForm].forEach((f) => { restore(f); f.addEventListener('input', () => remember(f)); });
 
   function fail(form, msg, field) {
-    $('.status', form).textContent = msg;
-    $$('[aria-invalid]', form).forEach((el) => el.removeAttribute('aria-invalid'));
+    const status = $('.status', form);
+    if (!status.id) status.id = form.id + '-status';
+    status.textContent = msg;
+    $$('[aria-invalid]', form).forEach((el) => { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); });
     const el = field && form.querySelector(`[name="${field}"]`);
-    if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); }
+    if (el) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', status.id); el.focus(); }
   }
 
   // Every submission is also emailed to Isaac (Web3Forms, same key as the homepage contact form),
@@ -139,8 +141,15 @@
     $('.status', f).textContent = 'Opening my calendar…';
     if (!body.company) await notify(`New ${body.path === 'call' ? 'call' : body.path} lead · ${body.org || body.name}`, body);
     try {
-      const { bookingUrl } = await post('/api/lead', body);
-      location.href = bookingUrl;
+      await post('/api/lead', body);
+      btn.disabled = false;
+      $('.status', f).textContent = '';
+      fill(steps.booked, 'bookedName', body.name.trim() ? ', ' + body.name.trim().split(' ')[0] : '');
+      const frame = $('#step-booked iframe');
+      if (!frame.src) frame.src = frame.dataset.src;
+      show('booked', null, false);
+      history.pushState({ id: 'booked' }, '', '/start/?p=' + body.path + '&booked=1');
+      const h = $('#booked-title'); h.tabIndex = -1; h.focus({ preventScroll: true });
     } catch (err) {
       btn.disabled = false;
       fail(f, err.message, err.field);
