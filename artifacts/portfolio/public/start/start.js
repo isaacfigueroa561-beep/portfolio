@@ -4,7 +4,7 @@
   const OFFERS = {
     essentials: { name: 'Essentials', due: '$1,100', summary: '2 key graphics, like a sermon series and an event. Each one sized for slides, title slide, lower third, social post, story, and YouTube thumbnail. 2 revision rounds, 5 business days.', project: 'What are the two graphics for?' },
     campaign: { name: 'Campaign', due: '$1,800', summary: '1 key graphic in every size, a 5-post social rollout plus stories, email header, web banner, print flyer, and a 30-second motion bumper. 3 revision rounds, 10 business days.', project: 'What are we launching?' },
-    signature: { name: 'Signature Brand', due: '$1,500', dueNote: '50% deposit today · $1,500 on delivery · $3,000 total', summary: 'Logo suite, colors and fonts, brand guidelines PDF, social templates, and a launch graphic set, starting with a 1-on-1 kickoff call. 3–4 weeks.', project: 'Tell me about your church or business', cta: 'Pay deposit' },
+    signature: { name: 'Signature Brand', due: '$1,500', dueNote: '50% deposit today · $1,500 on delivery · $3,000 total', summary: 'Logo suite, colors and fonts, brand guidelines PDF, social templates, and a launch graphic set, starting with a 1-on-1 kickoff call. 3–4 weeks.', project: 'Tell me about your business or organization', cta: 'Pay deposit' },
   };
   const CALLS = {
     website: { eyebrow: 'Website · from $3,000', title: 'Let’s plan your site.', intro: 'Every site is different, so websites start with a short call. Answer three questions, pick a time, and I’ll send a clear scope and price after we talk.' },

@@ -32,7 +32,7 @@ export default async function handler(req, res) {
     await addCard('lead', {
       name: `${{ website: '🌐 Website', systems: '⚙️ System', call: '📞 Call' }[path]} · ${f.org || f.name}`,
       desc: lines([
-        ['Name', f.name], ['Email', f.email], ['Phone', f.phone], ['Church / business', f.org],
+        ['Name', f.name], ['Email', f.email], ['Phone', f.phone], ['Business / organization', f.org],
         ['Type', f.kind], ['Budget', f.budget], ['Timeline', f.timeline],
         ['Interested add-ons', f.addons.join(', ')],
         ['What they need', f.need],

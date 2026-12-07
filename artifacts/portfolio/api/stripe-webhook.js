@@ -30,7 +30,7 @@ export default async function handler(req, res) {
         desc: lines([
           ['Package', `${offer.name}${offer.deposit ? ` (deposit paid, ${usd(offer.price - (s.amount_total || 0))} due on delivery)` : ''}`],
           ['Paid', `${paid}${s.total_details?.amount_discount ? ` (after ${usd(s.total_details.amount_discount)} credit)` : ''}`],
-          ['Name', m.name], ['Email', m.email], ['Phone', m.phone], ['Church / business', m.org],
+          ['Name', m.name], ['Email', m.email], ['Phone', m.phone], ['Business / organization', m.org],
           ['Needed by', m.deadline],
           ['Project', m.project],
           ['Includes', offer.summary], ['Turnaround', offer.turnaround],
@@ -43,7 +43,7 @@ export default async function handler(req, res) {
         name: `⏳ Didn't finish: ${offer.name} · ${m.org || m.name}`,
         desc: lines([
           ['Name', m.name], ['Email', s.customer_details?.email || s.customer_email], ['Phone', m.phone],
-          ['Church / business', m.org], ['Project', m.project],
+          ['Business / organization', m.org], ['Project', m.project],
           ['Finish-checkout link (send this)', url],
           ['Suggested message', `Hi ${String(m.name || '').split(' ')[0]}, your spot for the ${offer.name} is still open. Here's the link to finish whenever you're ready: ${url || ''}`],
         ]),
