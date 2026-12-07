@@ -33,6 +33,10 @@ export default async function handler(req, res) {
   const due = amountDueNow(offer);
 
   if (!stripeReady()) {
+    if (process.env.VERCEL_ENV === 'production') {
+      // Live site before Stripe is connected: the page already emailed Isaac the brief.
+      return send(res, 503, { error: 'Online checkout opens soon. I got your details and will email you an invoice within one business day.', notified: true });
+    }
     // Local preview without Stripe keys: skip payment and show the welcome page.
     return send(res, 200, { url: `${site}/start/thanks/?demo=${offerId}&name=${encodeURIComponent(f.name.split(' ')[0])}`, demo: true });
   }

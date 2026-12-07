@@ -74,6 +74,23 @@
     if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); }
   }
 
+  // Every submission is also emailed to Isaac (Web3Forms, same key as the homepage contact form),
+  // so no lead is lost even if Stripe or Trello isn't connected or is having a bad day.
+  const W3F_KEY = 'a995b538-bfa2-42fe-8d08-66ed77362ccb';
+  async function notify(subject, body) {
+    const message = Object.entries(body).filter(([k, v]) => v && !['agree', 'company'].includes(k))
+      .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`).join('\n');
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 3000);
+    try {
+      await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', signal: ctrl.signal,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: W3F_KEY, subject, from_name: 'isaacfigueroa.com/start', name: body.name, email: body.email, message }),
+      });
+    } catch {} finally { clearTimeout(t); }
+  }
+
   async function post(url, body) {
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const data = await r.json().catch(() => ({}));
@@ -96,6 +113,7 @@
     const btn = $('button[type=submit]', f);
     btn.disabled = true;
     $('.status', f).textContent = 'Opening secure checkout…';
+    if (!body.company) await notify(`New order started: ${OFFERS[offer].name} · ${body.org || body.name}`, body);
     try {
       const { url } = await post('/api/checkout', body);
       location.href = url;
@@ -119,6 +137,7 @@
     const btn = $('button[type=submit]', f);
     btn.disabled = true;
     $('.status', f).textContent = 'Opening my calendar…';
+    if (!body.company) await notify(`New ${body.path === 'call' ? 'call' : body.path} lead · ${body.org || body.name}`, body);
     try {
       const { bookingUrl } = await post('/api/lead', body);
       location.href = bookingUrl;
