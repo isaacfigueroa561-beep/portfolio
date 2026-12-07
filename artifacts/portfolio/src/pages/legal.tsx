@@ -17,7 +17,7 @@ function LegalLayout({ title, updated, children }: { title: string; updated: str
           Last updated {updated}
         </p>
 
-        <div className="flex flex-col gap-10 font-sans font-light text-sm text-[#F5F0E8]/80 leading-relaxed [&_h2]:font-serif [&_h2]:font-semibold [&_h2]:text-lg [&_h2]:text-[#F5F0E8] [&_h2]:uppercase [&_h2]:tracking-wide [&_h2]:mb-3 [&_p]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-1 [&_a]:text-[#FF4D00] [&_a]:hover:underline">
+        <div className="flex flex-col gap-10 font-sans font-light text-sm text-[#F5F0E8]/80 leading-relaxed [&_h2]:font-serif [&_h2]:font-semibold [&_h2]:text-lg [&_h2]:text-[#F5F0E8] [&_h2]:uppercase [&_h2]:tracking-wide [&_h2]:mb-3 [&_p]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-1 [&_a]:text-[#FF4D00] [&_a]:underline [&_a]:underline-offset-2 [&_a]:hover:text-[#F5F0E8]">
           {children}
         </div>
 
