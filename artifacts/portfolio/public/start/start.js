@@ -14,12 +14,13 @@
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const steps = { pick: $('#step-pick'), buy: $('#step-buy'), call: $('#step-call'), booked: $('#step-booked') };
+  const steps = { pick: $('#step-pick'), web: $('#step-web'), creative: $('#step-creative'), buy: $('#step-buy'), call: $('#step-call'), booked: $('#step-booked') };
   const buyForm = $('#buy-form');
   const callForm = $('#call-form');
 
   function fill(scope, key, text) { $$(`[data-f="${key}"]`, scope).forEach((el) => { el.textContent = text || ''; }); }
 
+  let current = null;
   function show(id, offer, push = true) {
     Object.entries(steps).forEach(([k, el]) => { el.hidden = k !== id; });
     if (id === 'buy') {
@@ -41,7 +42,9 @@
       fill(steps.call, 'callIntro', c.intro);
       $$('[data-only]', steps.call).forEach((el) => { el.hidden = el.dataset.only !== offer; });
     }
-    if (push) history.pushState({ id, offer }, '', offer ? `/start/?p=${offer}` : '/start/');
+    if (id === 'buy' || id === 'call') current = offer;
+    const q = offer || (id === 'web' || id === 'creative' ? id : '');
+    if (push) history.pushState({ id, offer }, '', q ? `/start/?p=${q}` : '/start/');
     window.scrollTo(0, 0);
     const h = steps[id].querySelector('h1, h2');
     if (h && push) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -51,6 +54,7 @@
     const p = new URLSearchParams(location.search).get('p');
     if (OFFERS[p]) show('buy', p, push);
     else if (CALLS[p]) show('call', p, push);
+    else if (p === 'web' || p === 'creative') show(p, null, push);
     else show('pick', null, push);
   }
 
@@ -58,7 +62,9 @@
     const o = btn.dataset.offer;
     show(OFFERS[o] ? 'buy' : 'call', o);
   }));
-  $$('[data-back]').forEach((b) => b.addEventListener('click', () => show('pick', null)));
+  $$('[data-group]').forEach((b) => b.addEventListener('click', () => show(b.dataset.group, null)));
+  $$('[data-home]').forEach((b) => b.addEventListener('click', () => show('pick', null)));
+  $$('[data-back]').forEach((b) => b.addEventListener('click', () => show(OFFERS[current] ? 'creative' : 'web', null)));
   window.addEventListener('popstate', () => route(false));
 
   // Keep what people typed if they bounce between packages.

@@ -116,3 +116,20 @@ legend { margin-bottom: .5rem; padding: 0; }
 /* Headings focused by script after a step change: no ring, the step change itself is the cue */
 [tabindex="-1"]:focus { outline: none; }
 .choice--feature .choice-price small { color: var(--on-dark); }
+
+/* Step 1: two big doors */
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.path { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; min-height: 260px; padding: clamp(1.75rem, 3.5vw, 2.5rem); border: 1px solid var(--ink); border-radius: 1.75rem; background: #fff8ee; color: var(--ink); text-align: left; cursor: pointer; transition: transform .35s var(--ease), background .25s, color .25s, box-shadow .35s var(--ease); }
+.path:first-child { background: var(--ink); color: var(--cream); }
+.path:hover { transform: translateY(-4px); box-shadow: 0 22px 36px -20px rgba(13, 13, 13, .45); }
+.path-num { color: var(--orange-ink); font-size: .78rem; font-weight: 600; letter-spacing: .2em; }
+.path:first-child .path-num { color: var(--orange); }
+.path-name { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 700; letter-spacing: -.045em; line-height: 1; }
+.path-desc { max-width: 40ch; color: var(--body); line-height: 1.6; }
+.path:first-child .path-desc { color: var(--on-dark); }
+.path-go { margin-top: auto; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--orange); color: #000; font-size: 1.2rem; transition: transform .35s var(--ease); }
+.path:hover .path-go { transform: translateX(6px); }
+#step-web h2, #step-creative h2 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
+#step-web h2 em, #step-creative h2 em { font-style: normal; font-weight: 400; color: var(--orange-ink); letter-spacing: -.055em; }
+#step-web .choices, #step-creative .choices { margin-top: clamp(2rem, 4vw, 3rem); }
+@media (max-width: 700px) { .paths { grid-template-columns: 1fr; } .path { min-height: 0; } .path-go { margin-top: .5rem; } }

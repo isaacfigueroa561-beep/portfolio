@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#0D0D0D" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="stylesheet" href="/start/start.css?v=4" />
+  <link rel="stylesheet" href="/start/start.css?v=5" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -26,9 +26,30 @@
   <section class="step" id="step-pick" aria-labelledby="pick-title">
     <p class="eyebrow">Start a project</p>
     <h1 id="pick-title">What do you <em>need?</em></h1>
-    <p class="lede">Websites and systems start with a short call and a fixed quote. Creative packages you can buy right here and start today. No contracts, and you own everything.</p>
+    <p class="lede">Pick where you want to start. No contracts, and you own everything.</p>
 
-    <h2 class="group-label">Websites &amp; Systems</h2>
+    <div class="paths">
+      <button class="path" type="button" data-group="web">
+        <span class="path-num" aria-hidden="true">01</span>
+        <span class="path-name">Websites &amp; Systems</span>
+        <span class="path-desc">A new website, client portal, booking and payments, or automations. Starts with a quick call and a fixed quote.</span>
+        <span class="path-go" aria-hidden="true">→</span>
+      </button>
+      <button class="path" type="button" data-group="creative">
+        <span class="path-num" aria-hidden="true">02</span>
+        <span class="path-name">Creative packages</span>
+        <span class="path-desc">Graphics, campaigns, and brand identity at fixed prices. Buy online and start today.</span>
+        <span class="path-go" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- STEP 1b: Websites & Systems options -->
+  <section class="step" id="step-web" aria-labelledby="web-title" hidden>
+    <button class="back" type="button" data-home><span aria-hidden="true">←</span> Back</button>
+    <p class="eyebrow">Websites &amp; Systems</p>
+    <h2 id="web-title">What are we <em>building?</em></h2>
+    <p class="lede">Every build is different, so these start with a quick call. After it, you get a clear scope, timeline, and fixed price.</p>
     <div class="choices">
       <button class="choice choice--feature" type="button" data-offer="website">
         <span class="choice-name">Website</span>
@@ -47,7 +68,14 @@
       </button>
     </div>
 
-    <h2 class="group-label">Creative packages <span>Buy online, start today</span></h2>
+  </section>
+
+  <!-- STEP 1c: Creative packages -->
+  <section class="step" id="step-creative" aria-labelledby="creative-title" hidden>
+    <button class="back" type="button" data-home><span aria-hidden="true">←</span> Back</button>
+    <p class="eyebrow">Creative packages</p>
+    <h2 id="creative-title">Pick a <em>package.</em></h2>
+    <p class="lede">Fixed prices, paid online, and we start today. You own every file.</p>
     <div class="choices">
       <button class="choice" type="button" data-offer="essentials">
         <span class="choice-name">Essentials</span>
@@ -66,12 +94,12 @@
         <span class="choice-desc">Logo suite, brand guidelines, templates, and a launch set. Start with a 50% deposit.</span>
       </button>
     </div>
-    <p class="promise">Creative packages: if the first draft isn&rsquo;t right, I&rsquo;ll redo it free.</p>
-  </section>
+    <p class="promise">If the first draft isn&rsquo;t right, I&rsquo;ll redo it free.</p>
+
 
   <!-- STEP 2a: package brief + checkout -->
   <section class="step" id="step-buy" aria-labelledby="buy-title" hidden>
-    <button class="back" type="button" data-back><span aria-hidden="true">←</span> All options</button>
+    <button class="back" type="button" data-back><span aria-hidden="true">←</span> Back to options</button>
     <div class="split">
       <div>
         <p class="eyebrow" id="buy-eyebrow">Package</p>
@@ -108,7 +136,7 @@
 
   <!-- STEP 2b: quick questions, then the calendar -->
   <section class="step" id="step-call" aria-labelledby="call-title" hidden>
-    <button class="back" type="button" data-back><span aria-hidden="true">←</span> All options</button>
+    <button class="back" type="button" data-back><span aria-hidden="true">←</span> Back to options</button>
     <div class="split">
       <div>
         <p class="eyebrow" data-f="callEyebrow">Free call</p>
@@ -165,6 +193,6 @@
 <footer class="foot">
   <p>Isaac Figueroa · Las Vegas, NV · <a href="mailto:figgycrtv@gmail.com">figgycrtv@gmail.com</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p>
 </footer>
-<script src="/start/start.js?v=5" defer></script>
+<script src="/start/start.js?v=6" defer></script>
 </body>
 </html>
