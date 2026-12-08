@@ -643,3 +643,17 @@
 
   window.addEventListener('load', function () { ST.refresh(); });
 })();
+
+/* Pricing cards: tapping anywhere on a card opens its checkout or call form (the button stays the keyboard target). */
+(function () {
+  document.querySelectorAll('.plan, .web-offer').forEach(function (card) {
+    var cta = card.querySelector('a.plan-cta, a.web-cta');
+    if (!cta) return;
+    card.classList.add('is-clickable');
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      if (window.getSelection && String(window.getSelection()).length) return; // let people select text
+      if (e.metaKey || e.ctrlKey) window.open(cta.href, '_blank'); else location.href = cta.href;
+    });
+  });
+})();
