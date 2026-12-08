@@ -28,6 +28,21 @@
       "source": "/v2/index.html",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/spark-pro/index.html",
+      "destination": "/spark-pro/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -37,11 +52,11 @@
     },
     {
       "source": "/privacy",
-      "destination": "/app.html"
+      "destination": "/privacy/index.html"
     },
     {
       "source": "/terms",
-      "destination": "/app.html"
+      "destination": "/terms/index.html"
     }
   ]
 }

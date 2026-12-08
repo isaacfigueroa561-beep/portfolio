@@ -1,0 +1,16 @@
+/* /privacy and /terms: static pages on top of the /start styles. */
+.legal { max-width: 760px; }
+.legal h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); }
+.updated { margin: 1.25rem 0 0; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.legal-body { margin-top: clamp(2.5rem, 6vw, 4rem); color: var(--body); line-height: 1.75; }
+.legal-body section + section { margin-top: 2.25rem; }
+.legal-body h2 { margin: 0 0 .75rem; color: var(--ink); font-size: 1.25rem; letter-spacing: -.02em; line-height: 1.2; }
+.legal-body p { margin: 0; }
+.legal-body p + p, .legal-body ul + p { margin-top: .75rem; }
+.legal-body ul { margin: .75rem 0 0; padding-left: 1.25rem; }
+.legal-body li + li { margin-top: .35rem; }
+.legal-body a { color: var(--orange-ink); text-underline-offset: 2px; }
+.legal-nav { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: clamp(3rem, 7vw, 5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
+.legal-nav a { min-height: 44px; display: inline-flex; align-items: center; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-decoration: none; text-transform: uppercase; }
+.legal-nav a:hover { color: var(--ink); }
+.foot a { color: inherit; }

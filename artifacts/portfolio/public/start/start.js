@@ -51,7 +51,8 @@
   }
 
   function route(push) {
-    const p = new URLSearchParams(location.search).get('p');
+    // Homepage links use /start/#essentials so crawlers see one /start/ URL; ?p= still works.
+    const p = new URLSearchParams(location.search).get('p') || decodeURIComponent(location.hash.slice(1)) || null;
     if (OFFERS[p]) show('buy', p, push);
     else if (CALLS[p]) show('call', p, push);
     else if (p === 'web' || p === 'creative') show(p, null, push);

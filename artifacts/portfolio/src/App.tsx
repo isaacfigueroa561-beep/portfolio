@@ -1522,7 +1522,7 @@ function Home() {
       clientColor: "rgba(254,252,240,0.55)",
       desc: "Full brand identity for a hands-on service company: modular mark, color system, vehicle graphics, and job-site applications.",
       images: ["/spark-showcase-1.webp"],
-      embedUrl: "/spark-pro/index.html",
+      embedUrl: "/spark-pro/",
       caseStudy: {
         stats: [
           { value: "4", label: "Directional Forms" },
