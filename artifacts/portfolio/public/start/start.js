@@ -100,6 +100,9 @@
     } catch {} finally { clearTimeout(t); }
   }
 
+  // Lead events for Google Tag Manager. Package or path only, never contact details.
+  function track(event, data) { (window.dataLayer = window.dataLayer || []).push({ event, ...data }); }
+
   async function post(url, body) {
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const data = await r.json().catch(() => ({}));
@@ -125,6 +128,7 @@
     if (!body.company) await notify(`New order started: ${OFFERS[offer].name} · ${body.org || body.name}`, body);
     try {
       const { url } = await post('/api/checkout', body);
+      track('begin_checkout', { package: offer });
       location.href = url;
     } catch (err) {
       if (err.notified) { $('.status', f).textContent = err.message; return; } // brief received; invoice by email
@@ -150,6 +154,7 @@
     if (!body.company) await notify(`New ${body.path === 'call' ? 'call' : body.path} lead · ${body.org || body.name}`, body);
     try {
       await post('/api/lead', body);
+      track('generate_lead', { lead_type: body.path });
       btn.disabled = false;
       $('.status', f).textContent = '';
       fill(steps.booked, 'bookedName', body.name.trim() ? ', ' + body.name.trim().split(' ')[0] : '');

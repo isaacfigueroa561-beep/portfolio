@@ -43,6 +43,41 @@
       "source": "/terms/",
       "destination": "/terms",
       "permanent": true
+    },
+    {
+      "source": "/web-design-las-vegas",
+      "destination": "/web-design-las-vegas/",
+      "permanent": true
+    },
+    {
+      "source": "/branding-las-vegas",
+      "destination": "/branding-las-vegas/",
+      "permanent": true
+    },
+    {
+      "source": "/church-website-design",
+      "destination": "/church-website-design/",
+      "permanent": true
+    },
+    {
+      "source": "/church-branding",
+      "destination": "/church-branding/",
+      "permanent": true
+    },
+    {
+      "source": "/sermon-series-graphics",
+      "destination": "/sermon-series-graphics/",
+      "permanent": true
+    },
+    {
+      "source": "/client-portals",
+      "destination": "/client-portals/",
+      "permanent": true
+    },
+    {
+      "source": "/website-cost-las-vegas",
+      "destination": "/website-cost-las-vegas/",
+      "permanent": true
     }
   ],
   "rewrites": [
