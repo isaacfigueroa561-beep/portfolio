@@ -416,7 +416,7 @@ HEAD = '''<!doctype html>
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/start/start.css?v=5" />
-  <link rel="stylesheet" href="/pages.css?v=2" />
+  <link rel="stylesheet" href="/pages.css?v=3" />
   <script type="application/ld+json">{schema}</script>
 </head>
 <body>
